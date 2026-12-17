@@ -19,8 +19,9 @@ PostHogEvent? applyBeforeSend(
       if (result == null) return null;
       event = result;
     } catch (e) {
+      // The type only: the message can hold the data the callback was removing.
       printIfDebug(
-        '[PostHog] Warning: beforeSend callback threw an exception; dropping event: $e',
+        '[PostHog] Warning: beforeSend callback threw ${e.runtimeType}; dropping event "${event.event}"',
       );
       return null;
     }

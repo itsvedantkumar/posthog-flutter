@@ -482,7 +482,8 @@ class PostHogConfig {
   ///   properties are dropped, because posthog-js builds the event after the
   ///   callbacks.
   /// - If a callback throws, the event is dropped and later callbacks are not
-  ///   called.
+  ///   called. The debug log names the event and the exception's type, not
+  ///   its message.
   /// - If any callback returns `null`, the event is dropped and subsequent
   ///   callbacks are not called.
   List<BeforeSendCallback> beforeSend = [];
